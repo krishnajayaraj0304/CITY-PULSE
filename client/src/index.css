@@ -1,0 +1,552 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* =========================================================
+     CITYPULSE — TAMIL NADU CIVIC THEME
+     ========================================================= */
+
+  /* Core background */
+  --ink: #080808;
+  --surface: #111111;
+  --surface-2: #181818;
+  --surface-3: #222222;
+
+  /* Borders */
+  --border: #3A2417;
+  --border-strong: #7A2D1E;
+
+  /* Text */
+  --text: #FFF7EA;
+  --muted: #C4B39B;
+  --muted-2: #8E7C67;
+
+  /* Main identity */
+  --red: #D71920;
+  --red-bright: #FF2B2B;
+  --red-dark: #7A0B0F;
+  --red-dim: #351012;
+
+  --gold: #F5B942;
+  --gold-bright: #FFD166;
+  --gold-dark: #8C5A15;
+  --gold-dim: #3D2A12;
+
+  /* Compatibility with existing app variables */
+  --amber: #F5B942;
+  --amber-dim: #3D2A12;
+
+  --teal: #F5B942;
+  --teal-dim: #3D2A12;
+
+  --violet: #E5484D;
+  --violet-dim: #3A1517;
+
+  --green: #5BC878;
+  --green-dim: #163A26;
+
+  /* Tamil heritage tones */
+  --bronze: #B87333;
+  --sand: #E5C07B;
+  --temple-gold: #D89B32;
+
+  /* Shadows */
+  --shadow-red:
+    0 0 24px rgba(215, 25, 32, 0.18);
+
+  --shadow-gold:
+    0 0 24px rgba(245, 185, 66, 0.14);
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+}
+
+html {
+  background: var(--ink);
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      circle at 12% -10%,
+      rgba(215, 25, 32, 0.18),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(245, 185, 66, 0.10),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      #070707 0%,
+      #0B0908 45%,
+      #0A0706 100%
+    );
+
+  background-attachment: fixed;
+}
+
+/* subtle Tamil-inspired ambient line texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      rgba(245, 185, 66, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(215, 25, 32, 0.018) 1px,
+      transparent 1px
+    );
+
+  background-size: 56px 56px;
+  mask-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.5),
+      transparent 80%
+    );
+}
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* =========================================================
+   SELECTION
+   ========================================================= */
+
+::selection {
+  background: rgba(215, 25, 32, 0.55);
+  color: #ffffff;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(
+      180deg,
+      var(--red-dark),
+      var(--gold-dark)
+    );
+
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(
+      180deg,
+      var(--red),
+      var(--gold)
+    );
+}
+
+/* =========================================================
+   GLOBAL CARD FEEL
+   ========================================================= */
+
+.city-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(27, 20, 17, 0.96),
+      rgba(14, 14, 14, 0.96)
+    );
+
+  border: 1px solid rgba(245, 185, 66, 0.16);
+  border-radius: 18px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025),
+    0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   RED / GOLD GLOW UTILITIES
+   ========================================================= */
+
+.red-glow {
+  box-shadow:
+    0 0 0 1px rgba(215, 25, 32, 0.28),
+    0 0 30px rgba(215, 25, 32, 0.16);
+}
+
+.gold-glow {
+  box-shadow:
+    0 0 0 1px rgba(245, 185, 66, 0.22),
+    0 0 28px rgba(245, 185, 66, 0.12);
+}
+
+.city-gradient-text {
+  background:
+    linear-gradient(
+      90deg,
+      #FFF5DE 0%,
+      #F5B942 45%,
+      #E33434 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================
+   CIVIC HEARTBEAT
+   ========================================================= */
+
+.city-pulse-line {
+  height: 2px;
+  width: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(215, 25, 32, 0.2),
+      var(--red-bright),
+      var(--gold),
+      rgba(215, 25, 32, 0.2),
+      transparent
+    );
+
+  box-shadow:
+    0 0 12px rgba(215, 25, 32, 0.45);
+}
+
+/* =========================================================
+   PULSE ANIMATION
+   ========================================================= */
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation:
+    pulse-ring
+    2.2s
+    cubic-bezier(0.2, 0.6, 0.4, 1)
+    infinite;
+}
+
+.pulse-ring.delay-1 {
+  animation-delay: 0.6s;
+}
+
+.pulse-ring.delay-2 {
+  animation-delay: 1.2s;
+}
+
+/* =========================================================
+   CLUSTER / CONVERGE ANIMATION
+   ========================================================= */
+
+@keyframes converge {
+  0% {
+    transform:
+      translate(var(--tx), var(--ty))
+      scale(1);
+
+    opacity: 0.9;
+  }
+
+  70% {
+    transform:
+      translate(0, 0)
+      scale(0.4);
+
+    opacity: 0.4;
+  }
+
+  100% {
+    transform:
+      translate(0, 0)
+      scale(0);
+
+    opacity: 0;
+  }
+}
+
+.converge-dot {
+  animation:
+    converge
+    2.4s
+    cubic-bezier(0.3, 0.6, 0.4, 1)
+    infinite;
+}
+
+/* =========================================================
+   PAGE-SPECIFIC ATMOSPHERE CLASSES
+   Each tab can use one of these later
+   ========================================================= */
+
+/* Citizen Home */
+.theme-citizen {
+  background:
+    radial-gradient(
+      circle at 75% 10%,
+      rgba(215, 25, 32, 0.16),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      #080808,
+      #110908
+    );
+}
+
+/* Report Issue */
+.theme-report {
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(245, 185, 66, 0.10),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #080808,
+      #120D08
+    );
+}
+
+/* Dashboard */
+.theme-dashboard {
+  background:
+    radial-gradient(
+      circle at 85% 0%,
+      rgba(215, 25, 32, 0.14),
+      transparent 36%
+    ),
+    linear-gradient(
+      145deg,
+      #070707,
+      #100908
+    );
+}
+
+/* Heatmap */
+.theme-heatmap {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(190, 48, 38, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #050505,
+      #0F0A08
+    );
+}
+
+/* Intelligence */
+.theme-intelligence {
+  background:
+    radial-gradient(
+      circle at 70% 0%,
+      rgba(245, 185, 66, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #080808,
+      #15100A
+    );
+}
+
+/* Analytics */
+.theme-analytics {
+  background:
+    radial-gradient(
+      circle at 20% 0%,
+      rgba(215, 25, 32, 0.14),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(245, 185, 66, 0.08),
+      transparent 30%
+    ),
+    #080808;
+}
+
+/* =========================================================
+   BUTTON SYSTEM
+   ========================================================= */
+
+.btn-city-primary {
+  border: 1px solid rgba(255, 99, 99, 0.35);
+
+  background:
+    linear-gradient(
+      135deg,
+      #A80F14,
+      #D71920
+    );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 24px rgba(215, 25, 32, 0.20);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn-city-primary:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 10px 30px rgba(215, 25, 32, 0.32);
+
+  filter: brightness(1.06);
+}
+
+.btn-city-gold {
+  border: 1px solid rgba(255, 220, 140, 0.34);
+
+  background:
+    linear-gradient(
+      135deg,
+      #7A4D10,
+      #C98A21
+    );
+
+  color: #FFF8EA;
+
+  box-shadow:
+    0 8px 22px rgba(245, 185, 66, 0.14);
+}
+
+/* =========================================================
+   INPUT SYSTEM
+   ========================================================= */
+
+.city-input {
+  background: rgba(17, 17, 17, 0.92);
+
+  border:
+    1px solid
+    rgba(245, 185, 66, 0.16);
+
+  color: var(--text);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.city-input:focus {
+  border-color: var(--gold);
+
+  box-shadow:
+    0 0 0 3px rgba(245, 185, 66, 0.10);
+
+  outline: none;
+}
+
+/* =========================================================
+   FOCUS
+   ========================================================= */
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring,
+  .converge-dot {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  body::before {
+    background-size: 36px 36px;
+  }
+}
